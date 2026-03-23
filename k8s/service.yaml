@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-service
+spec:
+  type: NodePort
+  selector:
+    app: flask-app  # This matches the label in your Flask Deployment
+  ports:
+    - port: 80         # Internal cluster port
+      targetPort: 5000 # The port your Flask app is listening on
+      nodePort: 30500  # The port you'll use in your web browser
